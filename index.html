@@ -1,0 +1,1833 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FC Glostruplona</title>
+  <style>
+    :root{
+      --bg:#0a0a0b;
+      --card:#111114;
+      --card2:#141418;
+      --muted:#a7a7b2;
+      --text:#f5f5f7;
+      --border:#23232b;
+      --accent:#35d07f;
+      --accent2:#2bb36d;
+      --danger:#ff5a5f;
+      --warn:#ffcc00;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1000px 700px at 15% 10%, rgba(53,208,127,.12), transparent 50%),
+                  radial-gradient(900px 650px at 85% 15%, rgba(53,208,127,.08), transparent 50%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:18px 16px 60px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(10,10,11,.70);
+      border-bottom:1px solid rgba(35,35,43,.8);
+    }
+    .topbar .inner{
+      max-width:var(--max); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 16px;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(53,208,127,.95), rgba(53,208,127,.25));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(53,208,127,.35);
+    }
+    nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .navbtn{
+      padding:8px 10px;
+      border:1px solid rgba(35,35,43,.9);
+      background: rgba(17,17,20,.65);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text);
+      cursor:pointer;
+      transition: .15s ease;
+    }
+    .navbtn:hover{transform: translateY(-1px); border-color: rgba(53,208,127,.35)}
+    .navbtn.active{border-color: rgba(53,208,127,.7); box-shadow: 0 0 0 3px rgba(53,208,127,.12) inset}
+    .pill{
+      font-size:12px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(53,208,127,.35);
+      background: rgba(53,208,127,.09);
+      color: rgba(210,255,230,.95);
+    }
+    .pill.warn{border-color: rgba(255,204,0,.35); background: rgba(255,204,0,.10)}
+    .pill.danger{border-color: rgba(255,90,95,.35); background: rgba(255,90,95,.12)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      margin-top:16px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      nav{justify-content:flex-start}
+    }
+    .card{
+      border: 1px solid rgba(35,35,43,.95);
+      background: rgba(17,17,20,.72);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+    .card.soft{background: rgba(17,17,20,.55)}
+    .card h2{
+      margin:0 0 10px;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .sub{color:var(--muted); font-size:13px; line-height:1.45}
+    .hero{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:16px;
+    }
+    .hero h1{
+      margin:0;
+      font-size: 32px;
+      letter-spacing: .2px;
+    }
+    .hero .right{
+      display:flex; flex-direction:column; gap:10px; align-items:flex-end;
+    }
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      padding:10px 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      border: 1px solid rgba(53,208,127,.55);
+      background: linear-gradient(180deg, rgba(53,208,127,.95), rgba(43,179,109,.86));
+      color: #05130b;
+      cursor:pointer;
+      transition: .15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.secondary{
+      border-color: rgba(35,35,43,.95);
+      background: rgba(20,20,24,.8);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .btn.danger{
+      border-color: rgba(255,90,95,.45);
+      background: rgba(255,90,95,.14);
+      color: #ffd6d8;
+      font-weight:800;
+    }
+    .btn.small{padding:8px 10px; border-radius: 12px; font-size:13px}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .kpi{
+      display:flex; gap:10px; align-items:stretch; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .kpi .mini{
+      flex: 1 1 220px;
+      border:1px solid rgba(35,35,43,.95);
+      background: rgba(20,20,24,.65);
+      border-radius: var(--radius2);
+      padding:12px;
+    }
+    .mini .title{font-weight:900}
+    .mini .value{margin-top:6px; font-size:14px; color: rgba(240,240,244,.92)}
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 14px;
+      border:1px solid rgba(35,35,43,.95);
+    }
+    .table th, .table td{
+      padding:10px 10px;
+      border-bottom:1px solid rgba(35,35,43,.95);
+      font-size: 13px;
+      text-align:left;
+      vertical-align:top;
+    }
+    .table th{
+      color: rgba(230,230,240,.95);
+      background: rgba(20,20,24,.75);
+      font-weight: 900;
+      letter-spacing:.2px;
+    }
+    .table tr:last-child td{border-bottom:none}
+    .muted{color:var(--muted)}
+    .badge{
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(35,35,43,.95);
+      background: rgba(10,10,11,.55);
+      color: rgba(245,245,247,.92);
+      display:inline-flex; align-items:center; gap:6px;
+      white-space:nowrap;
+    }
+    .badge.good{border-color: rgba(53,208,127,.45); background: rgba(53,208,127,.10)}
+    .badge.capt{border-color: rgba(255,204,0,.45); background: rgba(255,204,0,.10)}
+    .badge.mv{border-color: rgba(120,180,255,.45); background: rgba(120,180,255,.10)}
+    .players{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:10px;
+    }
+    @media (max-width: 650px){ .players{grid-template-columns:1fr} }
+    .player{
+      border:1px solid rgba(35,35,43,.95);
+      background: rgba(20,20,24,.62);
+      border-radius: 16px;
+      padding:12px;
+      display:flex; gap:10px;
+    }
+    .emoji{
+      width:36px; height:36px;
+      border-radius: 12px;
+      border:1px solid rgba(35,35,43,.95);
+      background: rgba(10,10,11,.55);
+      display:flex; align-items:center; justify-content:center;
+      font-size: 18px;
+      flex:0 0 auto;
+    }
+    .player .name{font-weight: 900}
+    .player .meta{font-size:12px; color: var(--muted); margin-top:2px}
+    .player .bio{font-size:13px; margin-top:8px; line-height:1.35; color: rgba(240,240,244,.9)}
+    .player .chips{margin-top:8px; display:flex; gap:6px; flex-wrap:wrap}
+    .chip{
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(35,35,43,.95);
+      background: rgba(10,10,11,.42);
+      color: rgba(240,240,244,.92);
+    }
+    .pitchWrap{
+      border:1px solid rgba(53,208,127,.25);
+      background: radial-gradient(1200px 400px at 50% 15%, rgba(53,208,127,.18), transparent 60%),
+                  linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.0)),
+                  rgba(8,14,10,.65);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .pitch{
+      position:relative;
+      width:100%;
+      aspect-ratio: 16/10;
+      border-radius: 18px;
+      border:1px solid rgba(53,208,127,.22);
+      background:
+        linear-gradient(90deg, rgba(53,208,127,.10) 0 0),
+        repeating-linear-gradient(180deg,
+          rgba(53,208,127,.06) 0px,
+          rgba(53,208,127,.06) 22px,
+          rgba(53,208,127,.02) 22px,
+          rgba(53,208,127,.02) 44px);
+      overflow:hidden;
+    }
+    .pitch:before{
+      content:"";
+      position:absolute; inset:10%;
+      border:1px solid rgba(235,255,245,.18);
+      border-radius: 14px;
+    }
+    .centerLine{
+      position:absolute; left:50%; top:0; bottom:0;
+      width:1px; background: rgba(235,255,245,.18);
+      transform: translateX(-.5px);
+    }
+    .centerCircle{
+      position:absolute; left:50%; top:50%;
+      width: 24%; aspect-ratio: 1/1;
+      border-radius:999px;
+      border:1px solid rgba(235,255,245,.18);
+      transform: translate(-50%,-50%);
+    }
+    .slot{
+      position:absolute;
+      transform: translate(-50%,-50%);
+      padding:7px 9px;
+      border-radius: 14px;
+      background: rgba(10,10,11,.62);
+      border: 1px solid rgba(235,255,245,.18);
+      font-size:12px;
+      min-width: 110px;
+      cursor: default;
+      user-select:none;
+    }
+    .slot.admin{cursor:pointer}
+    .slot:hover{border-color: rgba(53,208,127,.4)}
+    .slot .role{font-weight: 900; display:flex; align-items:center; justify-content:space-between; gap:8px}
+    .slot .who{margin-top:4px; color: rgba(245,245,247,.92)}
+    .slot .miniBadges{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+    .tiny{
+      font-size: 11px;
+      padding:2px 6px;
+      border-radius:999px;
+      border:1px solid rgba(35,35,43,.95);
+      background: rgba(10,10,11,.45);
+      color: rgba(245,245,247,.92);
+    }
+    .tiny.capt{border-color: rgba(255,204,0,.4); background: rgba(255,204,0,.12)}
+    .tiny.mv{border-color: rgba(120,180,255,.4); background: rgba(120,180,255,.12)}
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    @media (max-width:650px){ .form{grid-template-columns:1fr} }
+    .field{display:flex; flex-direction:column; gap:6px}
+    .label{font-size:12px; color: var(--muted)}
+    input, select, textarea{
+      width:100%;
+      padding:10px 10px;
+      border-radius: 14px;
+      border:1px solid rgba(35,35,43,.95);
+      background: rgba(10,10,11,.55);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height: 90px; resize: vertical}
+    .divider{
+      height:1px;
+      background: rgba(35,35,43,.95);
+      margin:12px 0;
+    }
+    .toast{
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(10,10,11,.78);
+      border: 1px solid rgba(35,35,43,.95);
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display:none;
+      max-width: 360px;
+      z-index: 999;
+      font-size: 13px;
+    }
+    .toast.show{display:block}
+    .foot{
+      margin-top:26px;
+      color: rgba(190,190,200,.85);
+      font-size: 12px;
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .mono{font-family:var(--mono)}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:14px; line-height:1">FC Glostruplona</div>
+          <div class="muted" style="font-size:12px; margin-top:2px">
+            <span id="modePill" class="pill">8-mands</span>
+            <span id="adminPill" class="pill warn" style="display:none;margin-left:6px;">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <nav id="nav"></nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Pages -->
+    <section id="page-home"></section>
+    <section id="page-kampe" style="display:none"></section>
+    <section id="page-traening" style="display:none"></section>
+    <section id="page-holdet" style="display:none"></section>
+    <section id="page-holdkort" style="display:none"></section>
+    <section id="page-admin" style="display:none"></section>
+
+    <div class="foot">
+      <div>© <span id="year"></span> FC Glostruplona · Glostrup</div>
+      <div class="muted">Tip: Admin kan redigere alt og skifte 8/11-mands.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================
+   FC Glostruplona — Single-file HTML app (localStorage)
+   NOTE: Client-side "login" is not truly secure on static sites.
+   ========================================================= */
+
+const APP_KEY = "fcg_db_v1";
+const ADMIN_KEY = "fcg_admin_session";
+const DEFAULTS = seedData();
+
+function seedData(){
+  // "onsdag" kamp: vi gemmer bare som tekst, og også som dato (næste onsdag) for sortering
+  const nextWed = getNextWeekdayISO(3); // 0=søn..3=ons
+  const players = [
+    mkPlayer("Mateo","🧤","MV",
+      ["Kat-reflekser","Rolig under pres","Kæmpe udkast"],
+      "Pasta carbonara",
+      "Holdets sidste stopklods. Redder umulige skud og siger altid “jeg har den” — selv når den er på vej i hjørnet."
+    ),
+    mkPlayer("Pommer","🚀","",
+      ["Overlaps i 90 minutter","Indlæg med GPS","Tacklinger med timing"],
+      "Pommes med alt",
+      "Løber som om der er gratis kage ved hjørneflaget. Hvis du ser et indlæg, er det nok Pommer."
+    ),
+    mkPlayer("Gudmann","🧠","",
+      ["Overblik","Førsteberøring","Stikninger der rammer"],
+      "Rejemadder",
+      "Spiller med hjernen før benene. Finder pasninger, ingen andre så — inkl. ham selv nogle gange."
+    ),
+    mkPlayer("Riffe","🧱","",
+      ["Dueller","Hovedspil","Siger “MIN!” højere end alle"],
+      "Burger",
+      "Et forsvarstårn med to ben. Modstandere bliver ofte set gående væk og tænke over livet."
+    ),
+    mkPlayer("Trolle","⚡","",
+      ["Acceleration","Driblinger","Kontra-løb"],
+      "Tacos",
+      "Kommer ud af ingen steder og er væk igen. Hvis du blinker, er han allerede forbi dig."
+    ),
+    mkPlayer("James","🎯","",
+      ["Afslutninger","Pres","Løb i feltet"],
+      "Kylling & ris",
+      "Feltets egen kompasnål: altid det rigtige sted. Skyder som om målet har fornærmet ham."
+    ),
+    mkPlayer("Linguini","🍝","",
+      ["Lette fødder","Finter","Skaber kaos på kanten"],
+      "Spaghetti bolognese",
+      "Teknikken drypper. Kan lave en tunnel i en telefonboks og stadig smile bagefter."
+    ),
+    mkPlayer("Koch","🧢","",
+      ["Lederskab","Pasningsspil","Vindermentalitet"],
+      "Steak med kartofler",
+      "Kaptajnen. Giver ro, retning og en lille “kom nu” til alt og alle — inklusive dommeren."
+    ),
+    mkPlayer("Grønholt","🌿","",
+      ["Arbejdsmoral","Genpres","Holder tempo oppe"],
+      "Sandwich",
+      "Holdets motor. Hvis der findes en ekstra meter, løber Grønholt den — uden at klage (næsten)."
+    ),
+    mkPlayer("Lundnø","🧊","",
+      ["Ro","Struktur","Holder aftaler"],
+      "Lasagne",
+      "Kold som is og smart som en taktiktavle. Når Lundnø taler, lytter man (ellers løber man ekstra)."
+    ),
+    mkPlayer("David","🧨","",
+      ["Skud udefra","Fysiske dueller","Spiller med kant"],
+      "Pizza",
+      "Kan ændre en kamp med ét spark. Skyder så hårdt, at nettet overvejer at sige op."
+    ),
+    mkPlayer("Hjalte","🦅","",
+      ["Løb uden bold","Markering","Vinder andenbolde"],
+      "Frikadeller",
+      "Finder altid bolden… eller den finder ham. Spiller med en “aldrig giv op”-knap, der sidder fast."
+    ),
+    mkPlayer("Miguel","🎩","",
+      ["Kreativitet","Finter","Små-rums pasninger"],
+      "Burrito",
+      "Tryllekunstneren. Laver ting med bolden, som fysiklærere ikke kan forklare."
+    ),
+    mkPlayer("Grønnie","📋","Træner",
+      ["Taktik","Motivation","Ser alt fra sidelinjen"],
+      "Kebab",
+      "Træner med blik for detaljer. Kan spotte en fejlvending fra 40 meter og et halvt blink."
+    )
+  ];
+
+  // Kamp: næste onsdag 19:30 Glostrup Stadion
+  const matches = [{
+    id: uid("m_"),
+    dateISO: nextWed,
+    dayText: "Onsdag",
+    time: "19:30",
+    location: "Glostrup Stadion",
+    opponent: "TBA",
+    status: "kommende",
+    result: ""
+  }];
+
+  const trainings = [
+    { id: uid("t_"), weekday:"Mandag", time:"17:00", note:"Fast træning" },
+    { id: uid("t_"), weekday:"Onsdag", time:"17:00", note:"Fast træning" }
+  ];
+
+  // Spillerliste du gav (holdmedlemmer): vi viser alle spillere i DB (inkl. ekstra)
+  // Holdkort-liste: 8-mands default → 1 målmand + 7 markspillere
+  // Vi laver default 8-mands lineup med 2-3-2 (GK, 2DEF, 3MID, 2ANG)
+  const lineup8 = {
+    id: uid("l_"),
+    matchId: matches[0].id,
+    title: "Holdkort (8-mands) – næste kamp",
+    mode: 8,
+    formation: "2-3-2",
+    coaches: ["Grønnie","Lundnø"],
+    slots: [
+      slot("GK","MV","Mateo",{mv:true}),
+      slot("D1","FORS","Pommer",{}),
+      slot("D2","FORS","Riffe",{}),
+      slot("M1","MIDT","Gudmann",{}),
+      slot("M2","MIDT","Koch",{c:true}),
+      slot("M3","MIDT","James",{}),
+      slot("A1","ANG","Trolle",{}),
+      slot("A2","ANG","Miguel",{})
+    ]
+  };
+
+  // Og en 11-mands template (4-3-3) som admin kan skifte til
+  const lineup11 = {
+    id: uid("l_"),
+    matchId: matches[0].id,
+    title: "Holdkort (11-mands) – template",
+    mode: 11,
+    formation: "4-3-3",
+    coaches: ["Grønnie","Lundnø"],
+    slots: [
+      slot("GK","MV","Mateo",{mv:true}),
+      slot("LB","VB","Pommer",{}),
+      slot("LCB","VCB","Riffe",{}),
+      slot("RCB","HCB","Gudmann",{}),
+      slot("RB","HB","Trolle",{}),
+      slot("LCM","VM","James",{}),
+      slot("CM","CM","Koch",{c:true}),
+      slot("RCM","HM","Miguel",{}),
+      slot("LW","VF","Hjalte",{}),
+      slot("ST","ANG","David",{}),
+      slot("RW","HF","Linguini",{})
+    ]
+  };
+
+  return {
+    settings: { mode: 8 }, // 8-mands default
+    matches,
+    trainings,
+    players,
+    lineups: [lineup8, lineup11]
+  };
+}
+
+function mkPlayer(name, emoji, position, strengths, favoriteFood, bio){
+  return { id: uid("p_"), name, emoji, position, strengths, favoriteFood, bio };
+}
+function slot(key,label,playerName,flags){
+  return { key, label, playerName, isCaptain: !!flags.c, isGoalkeeper: !!flags.mv };
+}
+
+function uid(prefix=""){
+  return prefix + Math.random().toString(16).slice(2) + Date.now().toString(16).slice(2);
+}
+
+function getNextWeekdayISO(targetDay){
+  const now = new Date();
+  const day = now.getDay(); // 0..6
+  let diff = (targetDay - day + 7) % 7;
+  if (diff === 0) diff = 7;
+  const d = new Date(now);
+  d.setDate(now.getDate() + diff);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth()+1).padStart(2,"0");
+  const dd = String(d.getDate()).padStart(2,"0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/* -------------------- storage -------------------- */
+function loadDB(){
+  const raw = localStorage.getItem(APP_KEY);
+  if(!raw){
+    localStorage.setItem(APP_KEY, JSON.stringify(DEFAULTS));
+    return structuredClone(DEFAULTS);
+  }
+  try{
+    const db = JSON.parse(raw);
+    // simple migration fallback
+    if(!db.settings) db.settings = { mode: 8 };
+    if(!db.matches) db.matches = [];
+    if(!db.trainings) db.trainings = [];
+    if(!db.players) db.players = [];
+    if(!db.lineups) db.lineups = [];
+    return db;
+  }catch{
+    localStorage.setItem(APP_KEY, JSON.stringify(DEFAULTS));
+    return structuredClone(DEFAULTS);
+  }
+}
+function saveDB(db){
+  localStorage.setItem(APP_KEY, JSON.stringify(db));
+}
+
+let DB = loadDB();
+
+/* -------------------- admin session -------------------- */
+function isAdmin(){
+  return localStorage.getItem(ADMIN_KEY) === "1";
+}
+function setAdmin(val){
+  if(val) localStorage.setItem(ADMIN_KEY,"1");
+  else localStorage.removeItem(ADMIN_KEY);
+  renderAll();
+}
+
+/* -------------------- UI helpers -------------------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove("show"), 2300);
+}
+function formatDateISO(iso){
+  // dk-ish: dd-mm-yyyy
+  if(!iso) return "";
+  const [y,m,d]=iso.split("-");
+  return `${d}-${m}-${y}`;
+}
+function weekdayDKFromISO(iso){
+  const d = new Date(iso + "T12:00:00");
+  const map = ["Søndag","Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag"];
+  return map[d.getDay()];
+}
+
+/* -------------------- navigation -------------------- */
+const PAGES = [
+  { id:"home", label:"Forside" },
+  { id:"kampe", label:"Kampe" },
+  { id:"traening", label:"Træning" },
+  { id:"holdet", label:"Holdet" },
+  { id:"holdkort", label:"Holdkort" },
+  { id:"admin", label:"Admin" }
+];
+
+let currentPage = "home";
+
+function renderNav(){
+  const nav = $("nav");
+  nav.innerHTML = PAGES.map(p=>{
+    const active = p.id===currentPage ? "active":"";
+    return `<button class="navbtn ${active}" data-page="${p.id}">${p.label}</button>`;
+  }).join("");
+  nav.querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", ()=>go(btn.dataset.page));
+  });
+}
+
+function go(pageId){
+  currentPage = pageId;
+  for(const p of PAGES){
+    const sec = $("page-"+p.id);
+    sec.style.display = (p.id===pageId) ? "" : "none";
+  }
+  renderNav();
+  renderAll(); // ensure correct admin gating
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* -------------------- computed: next match & lineup -------------------- */
+function getNextMatch(){
+  const nowISO = new Date().toISOString().slice(0,10);
+  const upcoming = DB.matches
+    .filter(m => m.status !== "spillet")
+    .slice()
+    .sort((a,b)=> (a.dateISO+a.time).localeCompare(b.dateISO+b.time));
+  return upcoming[0] || null;
+}
+
+function getLineupForMatch(matchId, mode){
+  // return lineup matching matchId+mode or fallback any
+  const candidates = DB.lineups.filter(l => l.matchId===matchId && l.mode===mode);
+  if(candidates[0]) return candidates[0];
+  // fallback: try any lineup for match, else any lineup
+  return DB.lineups.find(l=>l.matchId===matchId) || DB.lineups[0] || null;
+}
+
+/* -------------------- render pages -------------------- */
+function renderHome(){
+  const sec = $("page-home");
+  const next = getNextMatch();
+  const mode = DB.settings.mode || 8;
+  const nextLineup = next ? getLineupForMatch(next.id, mode) : null;
+
+  const nextMatchHTML = next ? `
+    <div class="mini">
+      <div class="row" style="justify-content:space-between">
+        <div class="title">Næste kamp</div>
+        <span class="badge good">Kommende</span>
+      </div>
+      <div class="value">
+        <div><b>${esc(weekdayDKFromISO(next.dateISO))}</b> · ${esc(formatDateISO(next.dateISO))} · <b>${esc(next.time)}</b></div>
+        <div class="muted" style="margin-top:4px">${esc(next.location)} · vs ${esc(next.opponent || "TBA")}</div>
+      </div>
+    </div>
+  ` : `
+    <div class="mini">
+      <div class="title">Næste kamp</div>
+      <div class="value muted">Ingen kamp oprettet endnu (admin kan tilføje).</div>
+    </div>
+  `;
+
+  const nextTraining = getNextTrainingText();
+
+  sec.innerHTML = `
+    <div class="card">
+      <div class="hero">
+        <div>
+          <h1>FC Glostruplona</h1>
+          <div class="sub" style="margin-top:8px">
+            Kampoversigt, træning, holdet og holdkort — alt samlet ét sted.
+          </div>
+          <div class="btnrow" style="margin-top:12px">
+            <button class="btn" onclick="go('kampe')">Se kampoversigt</button>
+            <button class="btn secondary" onclick="go('holdet')">Se holdet</button>
+            <button class="btn secondary" onclick="go('holdkort')">Se holdkort</button>
+          </div>
+        </div>
+        <div class="right">
+          <div class="pill">${mode}-mands</div>
+          <div class="muted" style="font-size:12px">Admin kan skifte 8/11-mands</div>
+        </div>
+      </div>
+
+      <div class="kpi">
+        ${nextMatchHTML}
+        <div class="mini">
+          <div class="row" style="justify-content:space-between">
+            <div class="title">Næste træning</div>
+            <span class="badge">Fast</span>
+          </div>
+          <div class="value">
+            ${esc(nextTraining)}
+            <div class="muted" style="margin-top:4px">Mandag & Onsdag kl. 17:00 (kan ændres af admin)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div style="font-weight:900">Holdkort (hurtig)</div>
+          <div class="muted" style="font-size:13px">Viser holdkortet til næste kamp i ${mode}-mands.</div>
+        </div>
+        <button class="btn small secondary" onclick="go('holdkort')">Åbn holdkort</button>
+      </div>
+
+      <div style="margin-top:12px" class="card soft">
+        ${nextLineup ? `
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <div style="font-weight:900">${esc(nextLineup.title)}</div>
+              <div class="muted" style="font-size:13px">${esc(nextLineup.formation)} · Trænere: ${esc(nextLineup.coaches.join(", "))}</div>
+            </div>
+            <span class="badge">${mode}-mands</span>
+          </div>
+          <div class="muted" style="font-size:13px;margin-top:10px">
+            Tip: Admin kan trykke på spillerne på banen og ændre opstilling.
+          </div>
+        ` : `
+          <div class="muted">Ingen lineup fundet endnu. Admin kan oprette/rette i Admin.</div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function getNextTrainingText(){
+  // simple: choose next by weekday/time based on today
+  const now = new Date();
+  const map = { "Søndag":0, "Mandag":1, "Tirsdag":2, "Onsdag":3, "Torsdag":4, "Fredag":5, "Lørdag":6 };
+  const today = now.getDay();
+  const timeNow = now.toTimeString().slice(0,5);
+
+  const sessions = DB.trainings.slice().map(t=>{
+    const wd = t.weekday || "Mandag";
+    const dk = wd;
+    const dayIndex = ({ "Søndag":0, "Mandag":1, "Tirsdag":2, "Onsdag":3, "Torsdag":4, "Fredag":5, "Lørdag":6 }[dk] ?? 1);
+    return { ...t, dayIndex };
+  }).sort((a,b)=> a.dayIndex===b.dayIndex ? a.time.localeCompare(b.time) : a.dayIndex-b.dayIndex);
+
+  if(sessions.length===0) return "Ingen træning oprettet";
+
+  for(const s of sessions){
+    if(s.dayIndex > today) return `${s.weekday} kl. ${s.time}`;
+    if(s.dayIndex === today && s.time > timeNow) return `${s.weekday} kl. ${s.time}`;
+  }
+  // otherwise next week first session
+  return `${sessions[0].weekday} kl. ${sessions[0].time}`;
+}
+
+function renderKampe(){
+  const sec = $("page-kampe");
+  const admin = isAdmin();
+
+  const rows = DB.matches.slice().sort((a,b)=> (a.dateISO+a.time).localeCompare(b.dateISO+b.time))
+    .map(m=>{
+      const st = m.status === "spillet"
+        ? `<span class="pill danger">Spillet</span>`
+        : `<span class="pill">Kommende</span>`;
+      const res = m.status==="spillet" && m.result ? `<div class="muted">${esc(m.result)}</div>` : "";
+      const actions = admin ? `
+        <div class="row" style="gap:8px">
+          <button class="btn small secondary" onclick="editMatch('${m.id}')">Redigér</button>
+          <button class="btn small danger" onclick="deleteMatch('${m.id}')">Slet</button>
+        </div>
+      ` : `<span class="muted">—</span>`;
+      return `
+        <tr>
+          <td>
+            <div><b>${esc(weekdayDKFromISO(m.dateISO))}</b></div>
+            <div class="muted">${esc(formatDateISO(m.dateISO))}</div>
+          </td>
+          <td><b>${esc(m.time)}</b></td>
+          <td>${esc(m.location)}</td>
+          <td>${esc(m.opponent || "TBA")}${res}</td>
+          <td>${st}</td>
+          <td>${actions}</td>
+        </tr>
+      `;
+    }).join("");
+
+  sec.innerHTML = `
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:flex-start">
+        <div>
+          <h2>Kampoversigt</h2>
+          <div class="sub">Kommende kampe og resultater. Admin kan oprette og redigere kampe.</div>
+        </div>
+        ${admin ? `<button class="btn small" onclick="newMatch()">+ Ny kamp</button>` : `<button class="btn small secondary" onclick="go('admin')">Admin login</button>`}
+      </div>
+
+      <div style="margin-top:12px; overflow:auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Dato</th>
+              <th>Tid</th>
+              <th>Sted</th>
+              <th>Modstander</th>
+              <th>Status</th>
+              <th style="width:180px">Admin</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="6" class="muted">Ingen kampe endnu.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card soft" id="matchEditor" style="display:none"></div>
+    </div>
+  `;
+}
+
+function renderTraening(){
+  const sec = $("page-traening");
+  const admin = isAdmin();
+
+  const rows = DB.trainings.slice().sort((a,b)=> a.weekday.localeCompare(b.weekday) || a.time.localeCompare(b.time))
+    .map(t=>{
+      const actions = admin ? `
+        <button class="btn small secondary" onclick="editTraining('${t.id}')">Redigér</button>
+        <button class="btn small danger" onclick="deleteTraining('${t.id}')">Slet</button>
+      ` : "";
+      return `
+        <tr>
+          <td><b>${esc(t.weekday)}</b></td>
+          <td><b>${esc(t.time)}</b></td>
+          <td class="muted">${esc(t.note || "")}</td>
+          <td>${admin ? actions : `<span class="muted">—</span>`}</td>
+        </tr>
+      `;
+    }).join("");
+
+  sec.innerHTML = `
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:flex-start">
+        <div>
+          <h2>Træningstider</h2>
+          <div class="sub">Faste tider: Mandag og Onsdag kl. 17:00 (admin kan ændre).</div>
+        </div>
+        ${admin ? `<button class="btn small" onclick="newTraining()">+ Ny træning</button>` : `<button class="btn small secondary" onclick="go('admin')">Admin login</button>`}
+      </div>
+
+      <div style="margin-top:12px; overflow:auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Ugedag</th>
+              <th>Tid</th>
+              <th>Note</th>
+              <th style="width:200px">Admin</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="4" class="muted">Ingen træning oprettet.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <div class="card soft" id="trainingEditor" style="display:none"></div>
+    </div>
+  `;
+}
+
+function renderHoldet(){
+  const sec = $("page-holdet");
+  const admin = isAdmin();
+  const searchId = "playerSearch";
+  const listId = "playerList";
+
+  sec.innerHTML = `
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:flex-start">
+        <div>
+          <h2>Holdet</h2>
+          <div class="sub">Klik for at se styrker, livret og en lille (meget seriøs) bio.</div>
+        </div>
+        ${admin ? `<button class="btn small secondary" onclick="go('admin')">Admin</button>` : `<span class="muted">—</span>`}
+      </div>
+
+      <div class="form" style="margin-top:12px">
+        <div class="field">
+          <div class="label">Søg spiller</div>
+          <input id="${searchId}" placeholder="Skriv fx: Gudmann, Koch, Mateo..." />
+        </div>
+        <div class="field">
+          <div class="label">Tip</div>
+          <div class="card soft" style="padding:10px">
+            <div class="muted" style="font-size:13px">
+              Admin kan redigere bios og “hvad de er gode til” i Admin → Spillere.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="${listId}" class="players"></div>
+    </div>
+  `;
+
+  const input = $(searchId);
+  input.addEventListener("input", ()=>renderPlayerCards(input.value));
+  renderPlayerCards("");
+}
+
+function renderPlayerCards(query){
+  const list = $("playerList");
+  const q = (query||"").trim().toLowerCase();
+  const players = DB.players
+    .slice()
+    .sort((a,b)=> a.name.localeCompare(b.name))
+    .filter(p => !q || p.name.toLowerCase().includes(q));
+
+  list.innerHTML = players.map(p=>{
+    const pos = p.position ? ` · ${esc(p.position)}` : "";
+    const strengths = (p.strengths || []).slice(0,3).map(s=>`<span class="chip">⭐ ${esc(s)}</span>`).join("");
+    return `
+      <div class="player">
+        <div class="emoji">${esc(p.emoji || "⚽")}</div>
+        <div style="flex:1">
+          <div class="name">${esc(p.name)}</div>
+          <div class="meta">${esc("Spiller")}${pos} · Livret: <b>${esc(p.favoriteFood || "??")}</b></div>
+          <div class="bio">${esc(p.bio || "")}</div>
+          <div class="chips">${strengths}</div>
+        </div>
+      </div>
+    `;
+  }).join("") || `<div class="muted">Ingen spillere matcher søgningen.</div>`;
+}
+
+function renderHoldkort(){
+  const sec = $("page-holdkort");
+  const next = getNextMatch();
+  const mode = DB.settings.mode || 8;
+  const admin = isAdmin();
+
+  if(!next){
+    sec.innerHTML = `
+      <div class="card">
+        <h2>Holdkort</h2>
+        <div class="muted">Ingen kamp oprettet endnu. Admin kan oprette en kamp i Kampoversigt.</div>
+      </div>
+    `;
+    return;
+  }
+
+  const lineup = getLineupForMatch(next.id, mode);
+  const matchInfo = `${weekdayDKFromISO(next.dateISO)} ${formatDateISO(next.dateISO)} · ${next.time} · ${next.location}`;
+
+  sec.innerHTML = `
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:flex-start">
+        <div>
+          <h2>Holdkort – næste kamp</h2>
+          <div class="sub">${esc(matchInfo)} · vs ${esc(next.opponent || "TBA")}</div>
+          <div class="row" style="margin-top:8px; gap:8px">
+            <span class="pill">${mode}-mands</span>
+            <span class="pill">Formation: ${esc(lineup ? lineup.formation : "—")}</span>
+          </div>
+        </div>
+        <div class="row" style="gap:8px">
+          ${admin ? `<button class="btn small secondary" onclick="openLineupTools()">Redigér holdkort</button>` : `<button class="btn small secondary" onclick="go('admin')">Admin login</button>`}
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="pitchWrap">
+        <div class="pitch" id="pitch">
+          <div class="centerLine"></div>
+          <div class="centerCircle"></div>
+        </div>
+        <div class="muted" style="margin-top:10px; font-size:13px">
+          Trænere: <b>${esc(lineup ? lineup.coaches.join(", ") : "—")}</b>
+          ${admin ? ` · Tip: klik på en position for at skifte spiller.` : ``}
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div id="lineupTools" class="card soft" style="display:none"></div>
+    </div>
+  `;
+
+  renderPitch(lineup, admin);
+}
+
+function renderPitch(lineup, admin){
+  const pitch = $("pitch");
+  if(!pitch) return;
+  pitch.querySelectorAll(".slot").forEach(n=>n.remove());
+  if(!lineup){
+    pitch.insertAdjacentHTML("beforeend", `<div class="muted" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">Ingen lineup</div>`);
+    return;
+  }
+
+  // Coordinates templates for 8 and 11
+  const coords = (lineup.mode===11) ? COORDS_11 : COORDS_8;
+  lineup.slots.forEach(s=>{
+    const c = coords[s.key] || {x:50,y:50};
+    const badges = [
+      s.isGoalkeeper ? `<span class="tiny mv">MV</span>` : "",
+      s.isCaptain ? `<span class="tiny capt">C</span>` : ""
+    ].join("");
+
+    const cls = admin ? "slot admin":"slot";
+    const html = `
+      <div class="${cls}" style="left:${c.x}%; top:${c.y}%;" data-slot="${esc(s.key)}">
+        <div class="role">
+          <span>${esc(s.label)}</span>
+          <span class="muted" style="font-size:11px">${esc(s.key)}</span>
+        </div>
+        <div class="who"><b>${esc(s.playerName || "—")}</b></div>
+        <div class="miniBadges">${badges}</div>
+      </div>
+    `;
+    pitch.insertAdjacentHTML("beforeend", html);
+  });
+
+  if(admin){
+    pitch.querySelectorAll(".slot.admin").forEach(el=>{
+      el.addEventListener("click", ()=>{
+        const key = el.getAttribute("data-slot");
+        openSlotPicker(lineup, key);
+      });
+    });
+  }
+}
+
+/* Coordinates for pitch positions */
+const COORDS_8 = {
+  GK:{x:10,y:50},
+
+  D1:{x:28,y:35},
+  D2:{x:28,y:65},
+
+  M1:{x:52,y:25},
+  M2:{x:52,y:50},
+  M3:{x:52,y:75},
+
+  A1:{x:76,y:40},
+  A2:{x:76,y:60},
+};
+
+const COORDS_11 = {
+  GK:{x:10,y:50},
+
+  LB:{x:28,y:20},
+  LCB:{x:28,y:40},
+  RCB:{x:28,y:60},
+  RB:{x:28,y:80},
+
+  LCM:{x:52,y:35},
+  CM:{x:52,y:50},
+  RCM:{x:52,y:65},
+
+  LW:{x:76,y:25},
+  ST:{x:78,y:50},
+  RW:{x:76,y:75},
+};
+
+/* -------------------- admin page -------------------- */
+function renderAdmin(){
+  const sec = $("page-admin");
+  const admin = isAdmin();
+  const mode = DB.settings.mode || 8;
+
+  sec.innerHTML = `
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:flex-start">
+        <div>
+          <h2>Admin</h2>
+          <div class="sub">Login for at redigere kampe, træning, spillere og holdkort. (Statisk HTML = “rimelig” beskyttelse, men ikke banksikker.)</div>
+        </div>
+        <div class="row" style="gap:8px">
+          ${admin ? `<button class="btn small danger" onclick="logout()">Log ud</button>` : ``}
+        </div>
+      </div>
+
+      ${admin ? adminPanelHTML(mode) : loginHTML()}
+
+    </div>
+  `;
+}
+
+function loginHTML(){
+  return `
+    <div class="divider"></div>
+    <div class="card soft">
+      <div style="font-weight:900">Log ind</div>
+      <div class="muted" style="font-size:13px;margin-top:6px">Kun admins kan oprette kampe og ændre 8/11-mands.</div>
+
+      <div class="form" style="margin-top:10px">
+        <div class="field">
+          <div class="label">Login</div>
+          <input id="loginUser" placeholder="ØL&DAMER" autocomplete="username" />
+        </div>
+        <div class="field">
+          <div class="label">Adgangskode</div>
+          <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px; justify-content:flex-end">
+        <button class="btn" onclick="login()">Log ind</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:10px">
+        Note: På statiske sider ligger “login-logik” i browseren. Hvis du vil have rigtig sikkerhed, skal det køre på en server.
+      </div>
+    </div>
+  `;
+}
+
+function adminPanelHTML(mode){
+  return `
+    <div class="divider"></div>
+
+    <div class="card soft">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div style="font-weight:900">Site-indstillinger</div>
+          <div class="muted" style="font-size:13px;margin-top:4px">Skift mellem 8-mands og 11-mands (kun admin).</div>
+        </div>
+        <span class="pill">${mode}-mands aktiv</span>
+      </div>
+
+      <div class="row" style="margin-top:10px; gap:8px; flex-wrap:wrap">
+        <button class="btn small ${mode===8 ? '' : 'secondary'}" onclick="setMode(8)">Sæt til 8-mands</button>
+        <button class="btn small ${mode===11 ? '' : 'secondary'}" onclick="setMode(11)">Sæt til 11-mands</button>
+        <button class="btn small secondary" onclick="toast('Alt gemmes i din browser (localStorage).')">Hvordan gemmes data?</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid">
+      <div class="card soft">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:900">Kampe</div>
+            <div class="muted" style="font-size:13px;margin-top:4px">Opret, redigér, slet og markér som spillet.</div>
+          </div>
+          <button class="btn small" onclick="go('kampe')">Åbn</button>
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:900">Træning</div>
+            <div class="muted" style="font-size:13px;margin-top:4px">Ændre tider / tilføje træning.</div>
+          </div>
+          <button class="btn small" onclick="go('traening')">Åbn</button>
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:900">Spillere</div>
+            <div class="muted" style="font-size:13px;margin-top:4px">Redigér bios, styrker og livret.</div>
+          </div>
+          <button class="btn small" onclick="openPlayersAdmin()">Åbn</button>
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:900">Holdkort</div>
+            <div class="muted" style="font-size:13px;margin-top:4px">Redigér opstilling til næste kamp.</div>
+          </div>
+          <button class="btn small" onclick="go('holdkort')">Åbn</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card soft" id="playersAdmin" style="display:none"></div>
+  `;
+}
+
+/* -------------------- admin actions -------------------- */
+function login(){
+  const u = ($("loginUser")?.value || "").trim();
+  const p = ($("loginPass")?.value || "").trim();
+
+  // Static site: credentials are in code (weak). But you asked for HTML only.
+  // You can change them here if needed.
+  const USER = "ØL&DAMER";
+  const PASS = "RejeMadder";
+
+  if(u === USER && p === PASS){
+    setAdmin(true);
+    toast("Logget ind ✅");
+  }else{
+    toast("Forkert login/adgangskode ❌");
+  }
+}
+function logout(){
+  setAdmin(false);
+  toast("Logget ud.");
+}
+function setMode(mode){
+  DB.settings.mode = mode;
+  saveDB(DB);
+  toast(`Skiftet til ${mode}-mands.`);
+  renderAll();
+}
+
+/* -------------------- match editor -------------------- */
+function newMatch(){
+  if(!isAdmin()) return;
+  openMatchEditor({
+    id: uid("m_"),
+    dateISO: getNextWeekdayISO(3),
+    time: "19:30",
+    location: "Glostrup Stadion",
+    opponent: "TBA",
+    status: "kommende",
+    result: "",
+    dayText: ""
+  }, true);
+}
+function editMatch(id){
+  if(!isAdmin()) return;
+  const m = DB.matches.find(x=>x.id===id);
+  if(!m) return;
+  openMatchEditor(structuredClone(m), false);
+}
+function deleteMatch(id){
+  if(!isAdmin()) return;
+  if(!confirm("Slet kampen?")) return;
+  DB.matches = DB.matches.filter(m=>m.id!==id);
+  // Also remove lineups tied to match
+  DB.lineups = DB.lineups.filter(l=>l.matchId!==id);
+  saveDB(DB);
+  toast("Kamp slettet.");
+  renderAll();
+}
+function openMatchEditor(match, isNew){
+  const box = $("matchEditor");
+  box.style.display = "";
+  box.innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div style="font-weight:900">${isNew ? "Ny kamp" : "Redigér kamp"}</div>
+      <button class="btn small secondary" onclick="closeMatchEditor()">Luk</button>
+    </div>
+
+    <div class="form">
+      <div class="field">
+        <div class="label">Dato (YYYY-MM-DD)</div>
+        <input id="m_date" value="${esc(match.dateISO)}" />
+      </div>
+      <div class="field">
+        <div class="label">Tid (HH:MM)</div>
+        <input id="m_time" value="${esc(match.time)}" />
+      </div>
+      <div class="field">
+        <div class="label">Sted</div>
+        <input id="m_loc" value="${esc(match.location)}" />
+      </div>
+      <div class="field">
+        <div class="label">Modstander</div>
+        <input id="m_opp" value="${esc(match.opponent)}" />
+      </div>
+      <div class="field">
+        <div class="label">Status</div>
+        <select id="m_status">
+          <option value="kommende" ${match.status==="kommende"?"selected":""}>kommende</option>
+          <option value="spillet" ${match.status==="spillet"?"selected":""}>spillet</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="label">Resultat (kun hvis spillet)</div>
+        <input id="m_res" value="${esc(match.result || "")}" placeholder="fx 3-2 (Koch, James, Trolle)" />
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:flex-end; margin-top:10px; gap:8px">
+      <button class="btn small secondary" onclick="closeMatchEditor()">Annullér</button>
+      <button class="btn small" onclick="saveMatch('${match.id}', ${isNew})">Gem</button>
+    </div>
+  `;
+}
+function closeMatchEditor(){
+  const box = $("matchEditor");
+  if(box){ box.style.display="none"; box.innerHTML=""; }
+}
+function saveMatch(id, isNew){
+  if(!isAdmin()) return;
+  const m = {
+    id,
+    dateISO: ($("m_date").value || "").trim(),
+    time: ($("m_time").value || "").trim(),
+    location: ($("m_loc").value || "").trim(),
+    opponent: ($("m_opp").value || "").trim(),
+    status: ($("m_status").value || "kommende"),
+    result: ($("m_res").value || "").trim()
+  };
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(m.dateISO)){
+    toast("Dato skal være YYYY-MM-DD");
+    return;
+  }
+  if(!/^\d{2}:\d{2}$/.test(m.time)){
+    toast("Tid skal være HH:MM");
+    return;
+  }
+
+  if(isNew){
+    DB.matches.push(m);
+    // Auto-create lineups for new match (8 + 11 templates)
+    DB.lineups.push(makeLineupTemplate(m.id, 8));
+    DB.lineups.push(makeLineupTemplate(m.id, 11));
+  }else{
+    const idx = DB.matches.findIndex(x=>x.id===id);
+    if(idx>=0) DB.matches[idx] = { ...DB.matches[idx], ...m };
+  }
+  saveDB(DB);
+  toast("Kamp gemt ✅");
+  closeMatchEditor();
+  renderAll();
+}
+
+function makeLineupTemplate(matchId, mode){
+  if(mode===8){
+    return {
+      id: uid("l_"),
+      matchId,
+      title: "Holdkort (8-mands)",
+      mode: 8,
+      formation: "2-3-2",
+      coaches: ["Grønnie","Lundnø"],
+      slots: [
+        slot("GK","MV","Mateo",{mv:true}),
+        slot("D1","FORS","Pommer",{}),
+        slot("D2","FORS","Riffe",{}),
+        slot("M1","MIDT","Gudmann",{}),
+        slot("M2","MIDT","Koch",{c:true}),
+        slot("M3","MIDT","James",{}),
+        slot("A1","ANG","Trolle",{}),
+        slot("A2","ANG","Miguel",{})
+      ]
+    };
+  }
+  return {
+    id: uid("l_"),
+    matchId,
+    title: "Holdkort (11-mands)",
+    mode: 11,
+    formation: "4-3-3",
+    coaches: ["Grønnie","Lundnø"],
+    slots: [
+      slot("GK","MV","Mateo",{mv:true}),
+      slot("LB","VB","Pommer",{}),
+      slot("LCB","VCB","Riffe",{}),
+      slot("RCB","HCB","Gudmann",{}),
+      slot("RB","HB","Trolle",{}),
+      slot("LCM","VM","James",{}),
+      slot("CM","CM","Koch",{c:true}),
+      slot("RCM","HM","Miguel",{}),
+      slot("LW","VF","Hjalte",{}),
+      slot("ST","ANG","David",{}),
+      slot("RW","HF","Linguini",{})
+    ]
+  };
+}
+
+/* -------------------- training editor -------------------- */
+function newTraining(){
+  if(!isAdmin()) return;
+  openTrainingEditor({ id: uid("t_"), weekday:"Mandag", time:"17:00", note:"" }, true);
+}
+function editTraining(id){
+  if(!isAdmin()) return;
+  const t = DB.trainings.find(x=>x.id===id);
+  if(!t) return;
+  openTrainingEditor(structuredClone(t), false);
+}
+function deleteTraining(id){
+  if(!isAdmin()) return;
+  if(!confirm("Slet træningstid?")) return;
+  DB.trainings = DB.trainings.filter(t=>t.id!==id);
+  saveDB(DB);
+  toast("Træning slettet.");
+  renderAll();
+}
+function openTrainingEditor(t, isNew){
+  const box = $("trainingEditor");
+  box.style.display = "";
+  box.innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div style="font-weight:900">${isNew ? "Ny træning" : "Redigér træning"}</div>
+      <button class="btn small secondary" onclick="closeTrainingEditor()">Luk</button>
+    </div>
+
+    <div class="form">
+      <div class="field">
+        <div class="label">Ugedag</div>
+        <select id="t_wd">
+          ${["Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag","Søndag"].map(w=>`<option ${t.weekday===w?"selected":""}>${w}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field">
+        <div class="label">Tid (HH:MM)</div>
+        <input id="t_time" value="${esc(t.time)}" />
+      </div>
+      <div class="field" style="grid-column: 1 / -1">
+        <div class="label">Note</div>
+        <input id="t_note" value="${esc(t.note || "")}" placeholder="fx Fast træning / Fokus: afslutninger" />
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:flex-end; margin-top:10px; gap:8px">
+      <button class="btn small secondary" onclick="closeTrainingEditor()">Annullér</button>
+      <button class="btn small" onclick="saveTraining('${t.id}', ${isNew})">Gem</button>
+    </div>
+  `;
+}
+function closeTrainingEditor(){
+  const box = $("trainingEditor");
+  if(box){ box.style.display="none"; box.innerHTML=""; }
+}
+function saveTraining(id, isNew){
+  if(!isAdmin()) return;
+  const wd = $("t_wd").value;
+  const time = ($("t_time").value || "").trim();
+  const note = ($("t_note").value || "").trim();
+  if(!/^\d{2}:\d{2}$/.test(time)){
+    toast("Tid skal være HH:MM");
+    return;
+  }
+  const t = { id, weekday: wd, time, note };
+  if(isNew) DB.trainings.push(t);
+  else {
+    const idx = DB.trainings.findIndex(x=>x.id===id);
+    if(idx>=0) DB.trainings[idx] = t;
+  }
+  saveDB(DB);
+  toast("Træning gemt ✅");
+  closeTrainingEditor();
+  renderAll();
+}
+
+/* -------------------- lineup tools -------------------- */
+function openLineupTools(){
+  if(!isAdmin()) return;
+  const tools = $("lineupTools");
+  if(!tools) return;
+  tools.style.display = "";
+  const next = getNextMatch();
+  const mode = DB.settings.mode || 8;
+  const lineup = next ? getLineupForMatch(next.id, mode) : null;
+  if(!next || !lineup){
+    tools.innerHTML = `<div class="muted">Ingen lineup at redigere.</div>`;
+    return;
+  }
+
+  tools.innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div style="font-weight:900">Holdkort værktøjer</div>
+        <div class="muted" style="font-size:13px;margin-top:4px">Klik på en position på banen for at skifte spiller.</div>
+      </div>
+      <button class="btn small secondary" onclick="closeLineupTools()">Luk</button>
+    </div>
+
+    <div class="form" style="margin-top:10px">
+      <div class="field">
+        <div class="label">Formation</div>
+        <input id="lu_form" value="${esc(lineup.formation)}" placeholder="fx 2-3-2 / 4-3-3" />
+      </div>
+      <div class="field">
+        <div class="label">Trænere (kommasepareret)</div>
+        <input id="lu_coach" value="${esc(lineup.coaches.join(", "))}" />
+      </div>
+      <div class="field" style="grid-column: 1 / -1">
+        <div class="label">Hurtig-knapper</div>
+        <div class="row" style="gap:8px; flex-wrap:wrap">
+          <button class="btn small secondary" onclick="applyTemplate(${mode})">Sæt template for ${mode}-mands</button>
+          <button class="btn small" onclick="saveLineupMeta()">Gem formation/trænere</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="muted" style="font-size:12px;margin-top:10px">
+      Pro-tip: Du kan også ændre “C” og “MV” ved at markere spillerne i Admin → Holdkort (slot-picker).
+    </div>
+  `;
+}
+function closeLineupTools(){
+  const tools = $("lineupTools");
+  if(tools){ tools.style.display="none"; tools.innerHTML=""; }
+}
+function saveLineupMeta(){
+  if(!isAdmin()) return;
+  const next = getNextMatch();
+  const mode = DB.settings.mode || 8;
+  const lineup = next ? getLineupForMatch(next.id, mode) : null;
+  if(!lineup) return;
+  lineup.formation = ($("lu_form").value || "").trim() || lineup.formation;
+  lineup.coaches = ($("lu_coach").value || "").split(",").map(x=>x.trim()).filter(Boolean);
+  saveDB(DB);
+  toast("Gemte formation/trænere ✅");
+  renderAll();
+}
+function applyTemplate(mode){
+  if(!isAdmin()) return;
+  const next = getNextMatch();
+  if(!next) return;
+  const fresh = makeLineupTemplate(next.id, mode);
+  // Replace existing lineup for match+mode
+  DB.lineups = DB.lineups.filter(l => !(l.matchId===next.id && l.mode===mode));
+  DB.lineups.push(fresh);
+  saveDB(DB);
+  toast(`Template sat for ${mode}-mands ✅`);
+  renderAll();
+}
+
+function openSlotPicker(lineup, slotKey){
+  if(!isAdmin()) return;
+  const next = getNextMatch();
+  if(!next) return;
+
+  const s = lineup.slots.find(x=>x.key===slotKey);
+  if(!s) return;
+
+  // build picker modal-like inside tools area (simple)
+  let tools = $("lineupTools");
+  if(!tools) return;
+  tools.style.display = "";
+
+  const playerOptions = DB.players
+    .slice()
+    .sort((a,b)=> a.name.localeCompare(b.name))
+    .map(p=>`<option value="${esc(p.name)}" ${p.name===s.playerName?"selected":""}>${esc(p.name)}</option>`)
+    .join("");
+
+  tools.innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div style="font-weight:900">Skift spiller: ${esc(s.label)} <span class="muted">(${esc(s.key)})</span></div>
+        <div class="muted" style="font-size:13px;margin-top:4px">Vælg spiller og gem.</div>
+      </div>
+      <button class="btn small secondary" onclick="openLineupTools()">Tilbage</button>
+    </div>
+
+    <div class="form" style="margin-top:10px">
+      <div class="field">
+        <div class="label">Spiller</div>
+        <select id="sp_pick">${playerOptions}</select>
+      </div>
+      <div class="field">
+        <div class="label">Badges</div>
+        <div class="row">
+          <label class="badge mv" style="cursor:pointer">
+            <input id="sp_mv" type="checkbox" ${s.isGoalkeeper?"checked":""} style="accent-color: var(--accent)" />
+            MV
+          </label>
+          <label class="badge capt" style="cursor:pointer">
+            <input id="sp_c" type="checkbox" ${s.isCaptain?"checked":""} style="accent-color: var(--warn)" />
+            C
+          </label>
+        </div>
+      </div>
+      <div class="field" style="grid-column:1/-1">
+        <div class="label">Note</div>
+        <div class="muted" style="font-size:13px">
+          Hvis du sætter en ny kaptajn (C), fjernes C automatisk fra de andre i samme lineup.
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:flex-end; margin-top:10px; gap:8px">
+      <button class="btn small secondary" onclick="openLineupTools()">Annullér</button>
+      <button class="btn small" onclick="saveSlot('${lineup.id}', '${esc(slotKey)}')">Gem</button>
+    </div>
+  `;
+}
+
+function saveSlot(lineupId, slotKey){
+  if(!isAdmin()) return;
+  const lu = DB.lineups.find(l=>l.id===lineupId);
+  if(!lu) return;
+  const s = lu.slots.find(x=>x.key===slotKey);
+  if(!s) return;
+
+  const picked = $("sp_pick").value;
+  const mv = $("sp_mv").checked;
+  const c = $("sp_c").checked;
+
+  if(c){
+    // remove captain from others
+    lu.slots.forEach(x=>x.isCaptain=false);
+  }
+  s.playerName = picked;
+  s.isGoalkeeper = mv;
+  s.isCaptain = c;
+
+  saveDB(DB);
+  toast("Position opdateret ✅");
+  renderAll();
+}
+
+/* -------------------- players admin -------------------- */
+function openPlayersAdmin(){
+  if(!isAdmin()) return;
+  const box = $("playersAdmin");
+  box.style.display = "";
+  renderPlayersAdmin();
+}
+function renderPlayersAdmin(){
+  const box = $("playersAdmin");
+  if(!box) return;
+  const players = DB.players.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  box.innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div style="font-weight:900">Spillere (admin)</div>
+        <div class="muted" style="font-size:13px;margin-top:4px">Redigér bio, styrker og livret.</div>
+      </div>
+      <div class="row" style="gap:8px">
+        <button class="btn small secondary" onclick="closePlayersAdmin()">Luk</button>
+        <button class="btn small" onclick="newPlayer()">+ Ny spiller</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="overflow:auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Navn</th>
+            <th>Emoji</th>
+            <th>Position</th>
+            <th>Livret</th>
+            <th style="width:220px">Admin</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${players.map(p=>`
+            <tr>
+              <td><b>${esc(p.name)}</b></td>
+              <td>${esc(p.emoji||"⚽")}</td>
+              <td class="muted">${esc(p.position||"")}</td>
+              <td class="muted">${esc(p.favoriteFood||"")}</td>
+              <td>
+                <div class="row" style="gap:8px">
+                  <button class="btn small secondary" onclick="editPlayer('${p.id}')">Redigér</button>
+                  <button class="btn small danger" onclick="deletePlayer('${p.id}')">Slet</button>
+                </div>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+    <div id="playerEditor" class="card soft" style="display:none"></div>
+  `;
+}
+function closePlayersAdmin(){
+  const box = $("playersAdmin");
+  if(box){ box.style.display="none"; box.innerHTML=""; }
+}
+function newPlayer(){
+  openPlayerEditor({
+    id: uid("p_"),
+    name: "",
+    emoji: "⚽",
+    position: "",
+    strengths: ["",""],
+    favoriteFood: "",
+    bio: ""
+  }, true);
+}
+function editPlayer(id){
+  const p = DB.players.find(x=>x.id===id);
+  if(!p) return;
+  openPlayerEditor(structuredClone(p), false);
+}
+function deletePlayer(id){
+  if(!confirm("Slet spiller?")) return;
+  DB.players = DB.players.filter(p=>p.id!==id);
+  // remove from lineups if used
+  DB.lineups.forEach(lu=>{
+    lu.slots.forEach(s=>{
+      if(s.playerName && s.playerName === id) s.playerName = "";
+    });
+  });
+  saveDB(DB);
+  toast("Spiller slettet.");
+  renderAll();
+  renderPlayersAdmin();
+}
+function openPlayerEditor(p, isNew){
+  const ed = $("playerEditor");
+  ed.style.display = "";
+  ed.innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div style="font-weight:900">${isNew ? "Ny spiller" : "Redigér spiller"}</div>
+      <button class="btn small secondary" onclick="closePlayerEditor()">Luk</button>
+    </div>
+
+    <div class="form" style="margin-top:10px">
+      <div class="field">
+        <div class="label">Navn</div>
+        <input id="p_name" value="${esc(p.name)}" />
+      </div>
+      <div class="field">
+        <div class="label">Emoji</div>
+        <input id="p_emoji" value="${esc(p.emoji || "⚽")}" />
+      </div>
+      <div class="field">
+        <div class="label">Position (valgfri)</div>
+        <input id="p_pos" value="${esc(p.position || "")}" placeholder="fx MV / Forsvar / Midt" />
+      </div>
+      <div class="field">
+        <div class="label">Livret</div>
+        <input id="p_food" value="${esc(p.favoriteFood || "")}" placeholder="fx Rejemadder" />
+      </div>
+      <div class="field" style="grid-column: 1 / -1">
+        <div class="label">Styrker (kommasepareret)</div>
+        <input id="p_str" value="${esc((p.strengths||[]).join(", "))}" placeholder="fx Overblik, Førsteberøring, Pres" />
+      </div>
+      <div class="field" style="grid-column: 1 / -1">
+        <div class="label">Bio</div>
+        <textarea id="p_bio" placeholder="Kort, sjov bio...">${esc(p.bio || "")}</textarea>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:flex-end; margin-top:10px; gap:8px">
+      <button class="btn small secondary" onclick="closePlayerEditor()">Annullér</button>
+      <button class="btn small" onclick="savePlayer('${p.id}', ${isNew})">Gem</button>
+    </div>
+  `;
+}
+function closePlayerEditor(){
+  const ed = $("playerEditor");
+  if(ed){ ed.style.display="none"; ed.innerHTML=""; }
+}
+function savePlayer(id, isNew){
+  const name = ($("p_name").value || "").trim();
+  if(!name){ toast("Navn mangler"); return; }
+  const p = {
+    id,
+    name,
+    emoji: ($("p_emoji").value || "⚽").trim(),
+    position: ($("p_pos").value || "").trim(),
+    favoriteFood: ($("p_food").value || "").trim(),
+    strengths: ($("p_str").value || "").split(",").map(x=>x.trim()).filter(Boolean),
+    bio: ($("p_bio").value || "").trim()
+  };
+
+  if(isNew) DB.players.push(p);
+  else {
+    const idx = DB.players.findIndex(x=>x.id===id);
+    if(idx>=0) DB.players[idx] = p;
+  }
+  saveDB(DB);
+  toast("Spiller gemt ✅");
+  closePlayerEditor();
+  renderAll();
+  renderPlayersAdmin();
+}
+
+/* -------------------- global render -------------------- */
+function renderAll(){
+  $("year").textContent = new Date().getFullYear();
+  $("adminPill").style.display = isAdmin() ? "" : "none";
+  $("modePill").textContent = (DB.settings.mode || 8) + "-mands";
+
+  // Render current page content
+  renderNav();
+  renderHome();
+  renderKampe();
+  renderTraening();
+  renderHoldet();
+  renderHoldkort();
+  renderAdmin();
+}
+
+/* -------------------- init -------------------- */
+function init(){
+  renderNav();
+  // default to home
+  go("home");
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>
